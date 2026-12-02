@@ -27,6 +27,11 @@ We introduce **SDAR**, a Self-Distilled Agentic Reinforcement learning method wi
 
 ## 🗞️ Awesome Work Powered by SDAR
 SDAR is known as the **first** open-sourced framework that unifies Agentic RL with OP(S)D, providing a codebase that has supported the following works (listed in reverse time order and most recent first):
+- SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning [[Paper]](https://arxiv.org/abs/2610.38391) [[Code]](https://github.com/neuqrui/SCOPE)
+- CORD: Conflict-Aware Optimization for Joint RL and Distillation in Agents [[Paper]](https://arxiv.org/abs/2610.29965) [[Code]](https://github.com/LvAoAo/CORD-release)
+- More Methods, Better Agents? A Reality Check on Self-Distillation in Agentic Reinforcement Learning [[Paper]](https://arxiv.org/abs/2610.19789) [[Code]](https://github.com/aim-uofa/Self-Distillation-AgentRL)
+- RELAY: Selective Self-Distillation with Adaptive Hand-off for Rubric-Based Reinforcement Learning [[Paper]](https://arxiv.org/abs/2610.17623) [[Code]](https://github.com/kunwang392/RELAY)
+- GATS: Guide, Then Let Go: Gap-Adaptive Teacher Scheduling for Sparse-Reward Agentic RL [[Paper]](https://arxiv.org/abs/2609.37898) [[Code]](https://github.com/Ricardo-H/guide-then-let-go)
 - **AlignOPSD**: Beyond Timestamps: Decision-Aligned On-Policy Distillation for Long-Horizon Agents [[Paper]](https://arxiv.org/abs/2609.33391) [[Code]](https://github.com/mingju-c/Align-OPSD)
 - **PR-OPD**: Privileged Representation On-policy Self-Distillation for Agentic Reinforcement Learning [[Paper]](https://arxiv.org/abs/2609.36642) [[Code]](https://github.com/balibata/PR-OPD)
 - **UniOPSD**: Unifying Outcome and Hindsight Feedback for Agentic Reinforcement Learning [[Paper]](https://arxiv.org/abs/2609.34810) [[Code]](https://github.com/Zenghuang-Fu/Uniopsd)
@@ -36,6 +41,7 @@ SDAR is known as the **first** open-sourced framework that unifies Agentic RL wi
 - **ICSD**: Trust Is Not Enough: Influence Calibration for On-Policy Self-Distillation in Agentic RL [[Paper]](https://arxiv.org/abs/2608.14945) [[Code]](https://github.com/lanqz7766/Influence-Calibration-for-On-Policy-Self-Distillation-in-Agentic-RL)
 - **BCSD**: Bidirectional Context Self-Distillation for Reinforcement Learning of Skill-Based LLM Agents [[Paper]](https://arxiv.org/abs/2608.09555)
 - **AgentOPSD**: Recursive Self-Distillation for Agentic Reinforcement Learning [[Paper]](https://arxiv.org/abs/2608.05987) [[Code]](https://github.com/ZethWang/AgentOPSD)
+- SMRC-SD: When Privileged Guidance Misaligns: State-Matched Routing and Contextualized Self-Distillation for Multi-Turn Agents [[Paper]](https://arxiv.org/abs/2608.05219) [[Code]](https://github.com/liujunzhuo/SMRC-SD)
 - **OCSD**: Agentic Reinforcement Learning with Observation-Calibrated Self-Distillation [[Paper]](https://arxiv.org/pdf/2608.04788) [[Code]](https://github.com/yiy1x/OCSD)
 - **ADRS**: Agentic Reinforcement Learning with Self-Distilled Reward Shaping [[Paper]](https://arxiv.org/abs/2608.03223) [[Code]](https://github.com/gitrxh/ADRS-arxiv)
 - **PCSD**: Persistent Consistency for Self-Distillation in Agentic Reinforcement Learning [[Paper]](https://arxiv.org/abs/2608.01837)
