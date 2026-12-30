@@ -554,5 +554,11 @@ class TrajectoryCollector:
             traj_uid=total_traj_uid,
             tool_callings=totoal_tool_callings,
         )
-        
+        if not is_train:
+            # Each metric covers its own set of trajectories. The broadcast
+            # columns in gen_batch_output instead contain every active step.
+            gen_batch_output.meta_info["success_rate_counts"] = {
+                key: len(values) for key, values in total_success.items() if "success_rate" in key
+            }
+
         return gen_batch_output

@@ -363,6 +363,11 @@ def compute_advantage(data: DataProto, adv_estimator, gamma=1.0, lam=1.0, num_re
     return data
 
 
+def _weighted_mean_success_rate(batch_rates, batch_sample_counts):
+    """Weight each batch by the number of trajectories contributing to this metric."""
+    return float(np.average(batch_rates, weights=batch_sample_counts))
+
+
 @contextmanager
 def _timer(name: str, timing_raw: Dict[str, float]):
     """Context manager for timing code execution.
@@ -711,7 +716,8 @@ class RayPPOTrainer:
         data_source_lst = []
         tool_calling_list = []
         traj_uid_list = []
-        success_rate_dict = {}
+        success_rate_dict = defaultdict(list)
+        success_rate_sample_counts = defaultdict(list)
 
         # Lists to collect samples for the table
         sample_inputs = []
@@ -792,15 +798,12 @@ class RayPPOTrainer:
             data_source_lst.append(test_batch.non_tensor_batch.get('data_source', ['unknown'] * reward_tensor.shape[0]))
             tool_calling_list.append(test_output_gen_batch.non_tensor_batch['tool_callings'])
             traj_uid_list.append(test_output_gen_batch.non_tensor_batch['traj_uid'])
-            # success rate
-            for k in test_batch.non_tensor_batch.keys():
-                if 'success_rate' in k:
-                    if k not in success_rate_dict:
-                        success_rate_dict[k] = []
-                    success_rate_dict[k].append(test_batch.non_tensor_batch[k][0])
-                    # all success_rate should be the same
-                    for i in range(1, len(test_batch.non_tensor_batch[k])):
-                        assert test_batch.non_tensor_batch[k][0] == test_batch.non_tensor_batch[k][i], f'not all success_rate are the same, 0: {test_batch.non_tensor_batch[k][0]}, {i}: {test_batch.non_tensor_batch[k][i]}'
+            # The same rate is broadcast to all step rows, even for a mixed batch.
+            for key, count in test_batch.meta_info["success_rate_counts"].items():
+                rates = test_batch.non_tensor_batch[key]
+                assert np.all(rates == rates[0]), f"Inconsistent batch values for {key}"
+                success_rate_dict[key].append(rates[0])
+                success_rate_sample_counts[key].append(count)
 
         self._maybe_log_val_generations(inputs=sample_inputs, outputs=sample_outputs, scores=sample_scores)
 
@@ -808,7 +811,7 @@ class RayPPOTrainer:
         data_sources = np.concatenate(data_source_lst, axis=0)
         tool_callings = np.concatenate(tool_calling_list, axis=0)
         traj_uids = np.concatenate(traj_uid_list, axis=0)
-        success_rate = {k: np.mean(v) for k, v in success_rate_dict.items()}
+        success_rate = {k: _weighted_mean_success_rate(v, success_rate_sample_counts[k]) for k, v in success_rate_dict.items()}
 
         # evaluate test_score based on data source
         # One reward per trajectory (see _mean_reward_per_trajectory): every
