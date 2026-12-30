@@ -58,7 +58,7 @@ SDAR is known as the **first** open-sourced framework that unifies Agentic RL wi
 
 
 ## 📢 News
-- **`2026-12-30`** We fixed both Search-QA validation bugs reported in [#60](https://github.com/ZJU-REAL/SDAR/issues/60). [Success rates](https://github.com/ZJU-REAL/SDAR/pull/62) no longer depend on batch splits, and [`test_score`](https://github.com/ZJU-REAL/SDAR/pull/63) now gives each trajectory equal weight regardless of length.
+- **`2026-12-30`**: We fixed both Search-QA validation bugs reported in [#60](https://github.com/ZJU-REAL/SDAR/issues/60). [Success rates](https://github.com/ZJU-REAL/SDAR/pull/62) no longer depend on batch splits, and [`test_score`](https://github.com/ZJU-REAL/SDAR/pull/63) now gives each trajectory equal weight regardless of length.
 - **`2026-9-18`**: We released [RetireOPD](https://github.com/ZJU-REAL/SDAR), introducing Self-Retiring OPD for Agentic RL.
 - **`2026-8-24`**: 🔥🔥 We released [Agent-G2](https://github.com/ZJU-REAL/Agent-G2), introducing Gaussian hint guidance for Agentic RL.
 - **`2026-8-6`**: 🔥 We released [AgentOPSD](https://github.com/ZethWang/AgentOPSD), introducing **recursive credit update** for SDAR. Featured as 🤗 HF Daily Paper #1!
